@@ -1,49 +1,67 @@
-# Certificados para un Evento
+# Torneo Gamer SENA 2026 – Generador de certificados
 
-Lee la lista de participantes de un evento (`participantes.csv`) y genera **un certificado personalizado para cada persona** en segundos. Al final abre en el navegador una página con todos los certificados.
+## ¿Qué problema resuelve?
 
-> Este README es el punto de partida. Mejorarlo es uno de los issues del equipo.
+Cuando se organiza un torneo o una actividad, preparar certificados uno por uno toma tiempo y puede producir errores al copiar nombres y datos. Este proyecto automatiza esa tarea: lee los datos de un archivo CSV, los combina con una plantilla HTML y genera un certificado personalizado para cada participante. También crea una página índice para abrirlos fácilmente.
 
-## Cómo usarlo
+## Nuestro evento
 
-Solo necesitas Python. No hay que instalar nada, ni crear un entorno virtual.
+El equipo eligió como evento de ejemplo el **Torneo Gamer SENA 2026**, una competencia amistosa de videojuegos. El archivo `participantes.csv` incluye 15 participantes ficticios con diferentes responsabilidades: jugadores, jueces, organizadores, soporte técnico y presentación. Los equipos y juegos son datos de demostración.
 
-```
+## ¿Cómo se usa?
+
+1. Instala Python 3 si todavía no está instalado.
+2. Descarga o clona este repositorio y abre la carpeta del proyecto en VS Code o en una terminal.
+3. Revisa o edita `participantes.csv` en Excel o VS Code. Conserva los encabezados `nombre`, `rol`, `equipo` y `proyecto`.
+4. Si deseas cambiar el diseño, edita `plantilla.html`. Los textos entre llaves dobles, como `{{nombre}}`, se reemplazan con los datos de cada fila del CSV.
+5. Ejecuta el programa desde la carpeta del proyecto:
+
+```bash
 python generar_certificados.py
 ```
 
-Si `python` no funciona en tu computador, usa `py`.
+En Windows también puedes usar:
 
-Los certificados quedan en la carpeta `certificados`. Para imprimir uno o guardarlo en PDF, ábrelo y presiona **Ctrl + P**.
+```bash
+py generar_certificados.py
+```
 
-## Los tres archivos del proyecto
+6. Se crea la carpeta `certificados` con un archivo HTML por participante y un `index.html` que contiene los enlaces. El índice se abre en el navegador automáticamente.
+7. Para guardar un certificado como PDF, ábrelo y presiona **Ctrl + P**. Luego selecciona “Guardar como PDF”.
 
-| Archivo | Qué es | Quién lo cambia |
-|---|---|---|
-| `participantes.csv` | La lista de personas: nombre, rol, equipo y proyecto. Se abre en Excel | Los organizadores del evento |
-| `plantilla.html` | El diseño del certificado. Las palabras entre `{{ }}` se reemplazan por los datos de cada persona | El diseñador |
-| `generar_certificados.py` | El programa que junta los dos y crea los certificados | El programador |
+No es necesario instalar librerías adicionales: el programa utiliza módulos incluidos con Python.
 
-Así trabajan las automatizaciones reales: **los datos, el diseño y el código van separados**. Se puede cambiar la lista o el diseño sin tocar el código.
+## Ejemplo de un certificado
 
-## Lo que vas a aprender con este script
+La siguiente imagen muestra un ejemplo generado con la plantilla del Torneo Gamer SENA 2026:
 
-| Concepto | Dónde está en el código | Qué hace |
-|---|---|---|
-| **Variable** | `PLANTILLA = Path("plantilla.html")` | Guarda un dato para usarlo después |
-| **Lista** | `MESES = ["enero", "febrero", ...]` | Guarda varios valores en orden |
-| **Diccionario** | `persona["nombre"]` | Cada fila del CSV es un diccionario: columna → valor |
-| **Función** | `def llenar_plantilla(plantilla, persona):` | Un bloque de código con nombre, que se puede usar muchas veces |
-| **Ciclo `for`** | `for persona in participantes:` | Repite lo mismo con cada persona de la lista |
-| **Reemplazar texto** | `texto.replace("{{nombre}}", valor)` | Cambia una parte de un texto por otra |
-| **Módulos** | `import csv`, `import webbrowser` | Herramientas que ya trae Python: leer el CSV y abrir el navegador |
-| **f-string** | `f"Generé {len(participantes)} certificados"` | Arma un texto con valores adentro |
+![Ejemplo de certificado del Torneo Gamer SENA 2026](capturas/certificado_ejemplo.png)
 
-## Cómo está organizado el código
+## Archivos principales
 
-1. **Configuración** (arriba): de dónde se leen los datos y la plantilla, y dónde se guardan los certificados.
-2. **`fecha_bonita()`**: escribe la fecha de hoy en español.
-3. **`nombre_de_archivo()`**: convierte el nombre de la persona en un nombre de archivo.
-4. **`llenar_plantilla()`**: reemplaza cada `{{campo}}` por el dato de la persona.
-5. **`generar()`**: lee el CSV, crea un certificado por persona y la página índice, y mide cuánto se demoró.
-6. **`if __name__ == "__main__":`**: lo que se ejecuta cuando corres `python generar_certificados.py`.
+| Archivo | Función |
+|---|---|
+| `generar_certificados.py` | Lee los participantes, completa la plantilla y genera los certificados. |
+| `participantes.csv` | Contiene el nombre, rol, equipo y juego/proyecto de cada participante. |
+| `plantilla.html` | Define el diseño del certificado y los campos que se personalizan. |
+| `certificados/` | Carpeta creada al ejecutar el programa; contiene los certificados y el índice. |
+| `capturas/` | Contiene la imagen de ejemplo incluida en este README. |
+
+## Integrantes del equipo
+
+- Alejandro Quintero Mazo
+- David Zapata
+- Maicol Ramirez
+- Juan Esteban Carillo
+
+## Tecnologías utilizadas
+
+- **Python 3:** lectura del CSV y generación de archivos.
+- **HTML y CSS:** diseño de los certificados.
+- **CSV:** almacenamiento sencillo de los participantes.
+
+## Nota
+
+Los 15 participantes incluidos son ficticios y se usan únicamente como datos de prueba para demostrar el funcionamiento del generador. Se pueden reemplazar por los datos reales del evento antes de utilizarlo.
+
+![alt text](image.png)
